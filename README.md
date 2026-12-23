@@ -37,14 +37,6 @@ sudo ./samples/test_klcfunc.sh eth0
 #kernel TCP Echo
 sudo ./samples/test_tcp_echo.sh
 
-#Print LUA information in the kernel
-sudo ./app/lua/test_lua.sh
-
-#Using LUA in XDP programs
-sudo ./samples/test_luaxdp.sh eth0
-
-
-
 #Driver Example
 sudo ./klctool load spf drivers/snull.o
 sudo ./klctool load spf drivers/snull.o -i snull2
@@ -61,8 +53,6 @@ cd -
 | samples/hello_world | KLC Hello World Program |
 | samples/klcfunc | Use EBPF to extend EBPF Helper functions |
 | samples/tcp_echo| kernel TCP Echo |
-| samples/klua | Print LUA info in the kernel |
-| samples/luaxdp | Use LUA in XDP programs |
 | spf/drivers/snull | Simple network device driver |
 
 

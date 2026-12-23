@@ -38,15 +38,6 @@ sudo ./samples/test_klcfunc.sh eth0
 #kernel TCP Echo
 sudo ./samples/test_tcp_echo.sh
 
-#在内核中打印LUA信息
-sudo ./app/lua/test_lua.sh
-
-#在XDP程序中使用LUA
-cd ../samples/luaxdp/
-./build.sh
-cd -
-sudo ./samples/test_luaxdp.sh eth0
-
 #驱动示例
 sudo ./klctool load spf drivers/snull.o
 sudo ./klctool load spf drivers/snull.o -i snull2
@@ -63,8 +54,6 @@ cd -
 | samples/hello_world| KLC Hello World 程序 |
 | samples/klcfunc | 使用EBPF扩展EBPF Helper功能 |
 | samples/tcp_echo| kernel TCP Echo |
-| samples/klua | 在内核中打印LUA信息 |
-| samples/luaxdp | 在XDP程序中使用LUA |
 | spf/drivers/snull | 简单的网络设备驱动 |
 
 

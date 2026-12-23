@@ -17,14 +17,6 @@ cd samples/tcp_echo
 make
 cd - > /dev/null
 
-cd samples/klua
-make
-cd - > /dev/null
-
-cd samples/luaxdp
-make
-cd - > /dev/null
-
 cd spf/drivers/snull
 make
 cd - > /dev/null
