@@ -35,20 +35,6 @@ enum {
     SPF_MOD_IOCTL_SET_SELF,  
 };
 
-enum {
-    SPF_IOCTL_GET_INSTANCE = 0,     
-    SPF_IOCTL_INSTANCE_EXIST,       
-    SPF_IOCTL_GET_NAMEFUNC,         
-    SPF_IOCTL_GET_IDFUNC,           
-    SPF_IOCTL_GET_EVOB,             
-    SPF_IOCTL_LIST_GW,              
-    SPF_IOCTL_GET_GW,               
-    SPF_IOCTL_ADD_GROUP,            
-    SPF_IOCTL_DEL_GROUP,            
-    SPF_IOCTL_ENABLE_GROUP,         
-    SPF_IOCTL_LIST_GROUP,           
-};
-
 typedef struct {
     U32 ioctl_cmd;
     U32 in_data_len;     
