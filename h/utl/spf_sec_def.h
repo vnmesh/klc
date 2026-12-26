@@ -80,7 +80,6 @@ typedef struct {
 
 typedef struct {
     U32 ver;
-    char compile_time[32];
     U32 enable: 1; 
     U32 must_enable: 1; 
     void *self;  
