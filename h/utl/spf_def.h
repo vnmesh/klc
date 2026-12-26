@@ -35,7 +35,6 @@ typedef enum {
 
 
 typedef struct {
-    U8 ns: 1;           
     U32 global_ver;     
     U32 ns_ver;         
     void *func;         
