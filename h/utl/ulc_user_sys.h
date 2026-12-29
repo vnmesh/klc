@@ -152,7 +152,7 @@ static void * (*ulc_get_runtime)(void) = (void*)ULC_ID_GET_RUNTIME;
 static char * (*ulc_get_self_name)(void *self) = (void*)ULC_ID_GET_SELF_NAME;
 
 
-static int (*ulc_call_gw)(void *self, U32 slot, void *param) = (void*)ULC_ID_GW_CALL;
+static S64 (*ulc_call_gw)(void *self, U32 slot, void *param) = (void*)ULC_ID_GW_CALL;
 static int (*ulc_self_ioctl)(void *self, int cmd, void *data) = (void*)ULC_ID_SELF_IOCTL;
 
 static int (*_ulc_idfunc_run)(void *self, U32 id, SPF_PARAM_S *p, SPF_FUNC_SCOPE_E scope, SPF_FUNC_CACHE_S *c) = (void*)ULC_ID_IDFUNC_RUN;
