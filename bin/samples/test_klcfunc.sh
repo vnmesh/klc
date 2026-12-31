@@ -7,7 +7,7 @@ fi
 
 KLCTOOL=./klctool
 
-${KLCTOOL} load spf -i klcfunc_test ./samples/klcfunc_sample.o -r
+${KLCTOOL} load spf -n __global -i klcfunc_test ./samples/klcfunc_sample.o -r
 
 ip link set dev ${IF_NAME} xdp obj ./samples/klcfunc_test_kern.o sec xdp
 
