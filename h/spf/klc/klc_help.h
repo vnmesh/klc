@@ -148,13 +148,13 @@ static __always_inline int _KLCHLP_EventPublish(unsigned int event, SPF_PARAM_S 
 
 
 #define KLCHLP_EventPub(_err_ret, _event, ...) ({ \
-        SPF_PARAM_S _p = {0}; _p.bpf_ret = (_err_ret);\
+        SPF_PARAM_S _p = {0}; _p.spf_ret = (_err_ret);\
         _p.p[0] = (long)BS_ARG_GET(1, ##__VA_ARGS__); \
         _p.p[1] = (long)BS_ARG_GET(2, ##__VA_ARGS__); \
         _p.p[2] = (long)BS_ARG_GET(3, ##__VA_ARGS__); \
         _p.p[3] = (long)BS_ARG_GET(4, ##__VA_ARGS__); \
         _KLCHLP_EventPublish(_event, &_p); \
-        U64 _ret = KLCHLP_Self(&_p.bpf_ret); \
+        U64 _ret = KLCHLP_Self(&_p.spf_ret); \
         _ret; \
         })
 
@@ -459,7 +459,7 @@ static __always_inline int _KLCHLP_BpfRun(void *bpf, int bpfsize, SPF_PARAM_S *p
         _p.p[2] = (long)BS_ARG_GET(3, ##__VA_ARGS__); \
         _p.p[3] = (long)BS_ARG_GET(4, ##__VA_ARGS__); \
         _p.p[4] = (long)BS_ARG_GET(5, ##__VA_ARGS__); \
-        if (_KLCHLP_BpfRun(_bpf, _bpfsize, &_p) >= 0) _ret = KLCHLP_Self(&_p.bpf_ret); \
+        if (_KLCHLP_BpfRun(_bpf, _bpfsize, &_p) >= 0) _ret = KLCHLP_Self(&_p.spf_ret); \
         _ret; })
 
 static __always_inline U64 _KLCHLP_IDRun(char *group, U64 id, long err_ret, SPF_PARAM_S *p)
@@ -470,11 +470,11 @@ static __always_inline U64 _KLCHLP_IDRun(char *group, U64 id, long err_ret, SPF_
         return err_ret;
     }
     
-    return KLCHLP_Self(&p->bpf_ret);
+    return KLCHLP_Self(&p->spf_ret);
 }
 
 #define KLCHLP_GlobalIDRun(_id, _err_ret, ...) ({ \
-    SPF_PARAM_S _p; _p.bpf_ret = 0; \
+    SPF_PARAM_S _p; _p.spf_ret = 0; \
     _p.p[0] = (long)BS_ARG_GET(1, ##__VA_ARGS__); \
     _p.p[1] = (long)BS_ARG_GET(2, ##__VA_ARGS__); \
     _p.p[2] = (long)BS_ARG_GET(3, ##__VA_ARGS__); \
@@ -485,7 +485,7 @@ static __always_inline U64 _KLCHLP_IDRun(char *group, U64 id, long err_ret, SPF_
 #define KLCHLP_IDRun(...) KLCHLP_GlobalIDRun(__VA_ARGS__)
 
 #define KLCHLP_GroupIDRun(_group, _id, _err_ret, ...) ({ \
-    SPF_PARAM_S _p; _p.bpf_ret = 0; \
+    SPF_PARAM_S _p; _p.spf_ret = 0; \
     _p.p[0] = (long)BS_ARG_GET(1, ##__VA_ARGS__); \
     _p.p[1] = (long)BS_ARG_GET(2, ##__VA_ARGS__); \
     _p.p[2] = (long)BS_ARG_GET(3, ##__VA_ARGS__); \
@@ -502,12 +502,12 @@ static __always_inline U64 _KLCHLP_NameRun(char *group, char *name, long err_ret
         return err_ret;
     }
     
-    return KLCHLP_Self(&p->bpf_ret); 
+    return KLCHLP_Self(&p->spf_ret); 
 }
 
 #define KLCHLP_GlobalNameRun(_name, _err_ret, ...) ({ \
     char __name[KLC_NAME_SIZE] = _name; \
-    SPF_PARAM_S _p; _p.bpf_ret = 0; \
+    SPF_PARAM_S _p; _p.spf_ret = 0; \
     _p.p[0] = (long)BS_ARG_GET(1, ##__VA_ARGS__); \
     _p.p[1] = (long)BS_ARG_GET(2, ##__VA_ARGS__); \
     _p.p[2] = (long)BS_ARG_GET(3, ##__VA_ARGS__); \
@@ -519,7 +519,7 @@ static __always_inline U64 _KLCHLP_NameRun(char *group, char *name, long err_ret
 
 #define KLCHLP_GroupNameRun(_group, _name, _err_ret, ...) ({ \
     char __name[KLC_NAME_SIZE] = _name; \
-    SPF_PARAM_S _p; _p.bpf_ret = 0; \
+    SPF_PARAM_S _p; _p.spf_ret = 0; \
     _p.p[0] = (long)BS_ARG_GET(1, ##__VA_ARGS__); \
     _p.p[1] = (long)BS_ARG_GET(2, ##__VA_ARGS__); \
     _p.p[2] = (long)BS_ARG_GET(3, ##__VA_ARGS__); \
@@ -541,13 +541,13 @@ static __always_inline int KLCHLP_MapRunExt(void *map, void *key, SPF_PARAM_S *p
         U64 _ret = (_err_ret); \
         void *_code = bpf_map_lookup_elem(_map, _key); \
         if (_code) { \
-            SPF_PARAM_S _p; _p.bpf_ret = 0; \
+            SPF_PARAM_S _p; _p.spf_ret = 0; \
             _p.p[0] = (long)BS_ARG_GET(1, ##__VA_ARGS__); \
             _p.p[1] = (long)BS_ARG_GET(2, ##__VA_ARGS__); \
             _p.p[2] = (long)BS_ARG_GET(3, ##__VA_ARGS__); \
             _p.p[3] = (long)BS_ARG_GET(4, ##__VA_ARGS__); \
             _p.p[4] = (long)BS_ARG_GET(5, ##__VA_ARGS__); \
-            if (_KLCHLP_BpfRun(_code, KLC_MAPFUNC_INSN_SIZE, &_p) >= 0) _ret = KLCHLP_Self(&_p.bpf_ret); \
+            if (_KLCHLP_BpfRun(_code, KLC_MAPFUNC_INSN_SIZE, &_p) >= 0) _ret = KLCHLP_Self(&_p.spf_ret); \
         } \
         _ret; })
 

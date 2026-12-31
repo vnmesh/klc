@@ -37,7 +37,7 @@ static int _klcko_loader_load_bare(KLC_LOAD_BARE_NL_S *d)
     p.p[0] = (long)d->data;
     KLC_RunBareMain(&g_klcko_bare, &p);
 
-    g_spf_ctrl = (void*)(long)p.bpf_ret;
+    g_spf_ctrl = (void*)(long)p.spf_ret;
     if (! g_spf_ctrl) {
         KO_ErrPrint("Can't get spf ctrl \n");
         return KO_ERR_FAIL;

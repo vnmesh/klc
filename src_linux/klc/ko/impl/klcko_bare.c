@@ -219,8 +219,8 @@ static int _klc_bare_load(void *data, int len, const void **tmp_helpers, OUT SPF
 static U64 _klc_bare_call(SPF_BARE_S *bare, void *func, SPF_PARAM_S *p)
 {
     U64 (*fn)(U64, U64, U64, U64, U64, U64) = func;
-    p->bpf_ret = fn(p->p[0], p->p[1], p->p[2], p->p[3], p->p[4], (U64)(LONG)&bare->ctx);
-    return p->bpf_ret;
+    p->spf_ret = fn(p->p[0], p->p[1], p->p[2], p->p[3], p->p[4], (U64)(LONG)&bare->ctx);
+    return p->spf_ret;
 }
 
 int KLC_LoadBare(void *data, int len, const void **tmp_helpers, OUT SPF_BARE_S *bare)

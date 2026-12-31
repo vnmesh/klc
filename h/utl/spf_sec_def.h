@@ -16,11 +16,9 @@ extern "C" {
 #define SPF_SEC_EVENT ".spf.event"
 #define SPF_SEC_CMD_MAIN ".spf.cmd.main"
 #define SPF_SEC_DATA_INIT ".spf.data.init"
-#define SPF_SEC_NS_NAMEFUNC_PX ".spf.ns.namefunc/"
-#define SPF_SEC_NS_IDFUNC_PX ".spf.ns.idfunc/"
 #define SPF_SEC_NS_EVOB_PX ".spf.ns.evob/"
-#define SPF_SEC_GLOBAL_NAMEFUNC_PX ".spf.namefunc/"
-#define SPF_SEC_GLOBAL_IDFUNC_PX ".spf.idfunc/"
+#define SPF_SEC_NAMEFUNC_PX ".spf.namefunc/"
+#define SPF_SEC_IDFUNC_PX ".spf.idfunc/"
 #define SPF_SEC_GLOBAL_EVOB_PX ".spf.evob/"
 #define SPF_SEC_GWFN ".spf.gwfn" 
 
@@ -41,26 +39,19 @@ extern "C" {
 #define SPF_EVOB_PRI_NORMAL 2000000
 #define SPF_EVOB_PRI_LOW    3000000
 
+#define _SEC_NS_EVOB(_event, _pri) SEC(SPF_SEC_NS_EVOB_PX #_event "/" #_pri)
+#define SEC_NS_EVOB(_event, _pri) _SEC_NS_EVOB(_event, _pri)
+
 #define _SEC_GLOBAL_EVOB(_event, _pri) SEC(SPF_SEC_GLOBAL_EVOB_PX #_event "/" #_pri)
-#define SEC_GLOBAL_EVOB(_event, _pri) _SEC_GLOBAL_EVOB(_event, _pri) 
+#define SEC_GLOBAL_EVOB(_event, _pri) _SEC_GLOBAL_EVOB(_event, _pri)
+
 #define SEC_EVOB(_event, _pri) SEC_GLOBAL_EVOB(_event, _pri)
 
-#define _SEC_NS_EVOB(_event, _pri) SEC(SPF_SEC_NS_EVOB_PX #_event "/" #_pri)
-#define SEC_NS_EVOB(_event, _pri) _SEC_NS_EVOB(_event, _pri) 
+#define _SEC_ID_FUNC(_id) SEC(SPF_SEC_IDFUNC_PX #_id)
+#define SEC_ID_FUNC(_id) _SEC_ID_FUNC(_id)
 
-#define _SEC_GLOBAL_ID_FUNC(_id) SEC(SPF_SEC_GLOBAL_IDFUNC_PX #_id)
-#define SEC_GLOBAL_ID_FUNC(_id) _SEC_GLOBAL_ID_FUNC(_id) 
-#define SEC_ID_FUNC(_id) SEC_GLOBAL_ID_FUNC(_id) 
-
-#define _SEC_NS_ID_FUNC(_id) SEC(SPF_SEC_NS_IDFUNC_PX #_id)
-#define SEC_NS_ID_FUNC(_id) _SEC_NS_ID_FUNC(_id)
-
-#define _SEC_GLOBAL_NAME_FUNC(_name) SEC(SPF_SEC_GLOBAL_NAMEFUNC_PX _name)
-#define SEC_GLOBAL_NAME_FUNC(_name) _SEC_GLOBAL_NAME_FUNC(_name)
-#define SEC_NAME_FUNC(_name) SEC_GLOBAL_NAME_FUNC(_name) 
-
-#define _SEC_NS_NAME_FUNC(_name) SEC(SPF_SEC_NS_NAMEFUNC_PX _name)
-#define SEC_NS_NAME_FUNC(_name) _SEC_NS_NAME_FUNC(_name)
+#define _SEC_NAME_FUNC(_name) SEC(SPF_SEC_NAMEFUNC_PX _name)
+#define SEC_NAME_FUNC(_name) _SEC_NAME_FUNC(_name)
 
 enum {
     SPF_EVENT_INVALID = 0, 

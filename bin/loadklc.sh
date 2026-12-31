@@ -22,4 +22,5 @@ sudo ${KLCTOOL} load spf -n __system -i kbase.spfmap spf/base/spfmap.spf
 sudo ${KLCTOOL} load spf -n __system -i kbase.khelper spf/khelper_klc.spf
 sudo ${KLCTOOL} load spf -n __system -i kbase.ksocket spf/ksocket_klc.spf
 sudo ${KLCTOOL} load spf -n __system -i kbase.hookspf spf/hookspf_klc.spf
+sudo ${KLCTOOL} load spf -n __global spf/ksystem_klc.spf
 

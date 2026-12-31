@@ -24,7 +24,7 @@ extern "C"
 
 typedef struct {
     U64 p[5];    
-    U64 bpf_ret; 
+    U64 spf_ret; 
 }SPF_PARAM_S;
 
 typedef enum {

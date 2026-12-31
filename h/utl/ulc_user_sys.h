@@ -160,7 +160,7 @@ static int (*_ulc_namefunc_run)(void *self, char *name, SPF_PARAM_S *p, SPF_FUNC
 static int (*_ulc_evob_notify)(U32 event, SPF_PARAM_S *p) = (void*)ULC_ID_EVOB_NOTIFY;
 
 #define _ULC_RUN_PARAM_FILL(_err_ret, ...) \
-    SPF_PARAM_S _p; _p.bpf_ret = (_err_ret); \
+    SPF_PARAM_S _p; _p.spf_ret = (_err_ret); \
     _p.p[0] = (long)BS_ARG_GET(1, ##__VA_ARGS__); \
     _p.p[1] = (long)BS_ARG_GET(2, ##__VA_ARGS__); \
     _p.p[2] = (long)BS_ARG_GET(3, ##__VA_ARGS__); \
@@ -171,37 +171,37 @@ static int (*_ulc_evob_notify)(U32 event, SPF_PARAM_S *p) = (void*)ULC_ID_EVOB_N
 #define ulc_global_idfunc_run(_cache, _err_ret, _id, ...) ({ \
     _ULC_RUN_PARAM_FILL(_err_ret, ##__VA_ARGS__); \
     _ulc_idfunc_run(__g_spf_self, _id, &_p, ULC_FUNC_SCOPE_GLOBAL, _cache); \
-    _p.bpf_ret; \
+    _p.spf_ret; \
     })
 
 #define ulc_global_namefunc_run(_cache, _err_ret, _name, ...) ({ \
     _ULC_RUN_PARAM_FILL(_err_ret, ##__VA_ARGS__); \
     _ulc_namefunc_run(__g_spf_self, _name, &_p, ULC_FUNC_SCOPE_GLOBAL, _cache); \
-    _p.bpf_ret; \
+    _p.spf_ret; \
     })
 
 #define ulc_ns_idfunc_run(_cache, _err_ret, _id, ...) ({ \
     _ULC_RUN_PARAM_FILL(_err_ret, ##__VA_ARGS__); \
     _ulc_idfunc_run(__g_spf_self, _id, &_p, ULC_FUNC_SCOPE_NS, _cache); \
-    _p.bpf_ret; \
+    _p.spf_ret; \
     })
 
 #define ulc_ns_namefunc_run(_cache, _err_ret, _name, ...) ({ \
     _ULC_RUN_PARAM_FILL(_err_ret, ##__VA_ARGS__); \
     _ulc_namefunc_run(__g_spf_self, _name, &_p, ULC_FUNC_SCOPE_NS, _cache); \
-    _p.bpf_ret; \
+    _p.spf_ret; \
     })
 
 #define ulc_auto_idfunc_run(_cache, _err_ret, _id, ...) ({ \
     _ULC_RUN_PARAM_FILL(_err_ret, ##__VA_ARGS__); \
     _ulc_idfunc_run(__g_spf_self, _id, &_p, ULC_FUNC_SCOPE_AUTO, _cache); \
-    _p.bpf_ret; \
+    _p.spf_ret; \
     })
 
 #define ulc_auto_namefunc_run(_cache, _err_ret, _name, ...) ({ \
     _ULC_RUN_PARAM_FILL(_err_ret, ##__VA_ARGS__); \
     _ulc_namefunc_run(__g_spf_self, _name, &_p, ULC_FUNC_SCOPE_AUTO, _cache); \
-    _p.bpf_ret; \
+    _p.spf_ret; \
     })
 
 #define ulc_idfunc_run(_err_ret, _id, ...) ulc_auto_idfunc_run(NULL, _err_ret, _id, ##__VA_ARGS__)
@@ -211,13 +211,13 @@ static int (*_ulc_evob_notify)(U32 event, SPF_PARAM_S *p) = (void*)ULC_ID_EVOB_N
 
 
 #define ulc_evob_notify(_dft_ret, _event, ...) ({ \
-    SPF_PARAM_S _p = {0}; _p.bpf_ret = (_dft_ret); \
+    SPF_PARAM_S _p = {0}; _p.spf_ret = (_dft_ret); \
     _p.p[0] = (long)BS_ARG_GET(1, ##__VA_ARGS__); \
     _p.p[1] = (long)BS_ARG_GET(2, ##__VA_ARGS__); \
     _p.p[2] = (long)BS_ARG_GET(3, ##__VA_ARGS__); \
     _p.p[3] = (long)BS_ARG_GET(4, ##__VA_ARGS__); \
     _ulc_evob_notify((_event), &_p); \
-    _p.bpf_ret; \
+    _p.spf_ret; \
     })
 
 #define ulc_call_sym_name(_err_ret, _name, ...) ({ \
