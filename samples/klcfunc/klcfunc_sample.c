@@ -12,7 +12,7 @@
 #define NAMEFUNC_TEST "namefunc_test"
 #define TEST_ID 10001022
 
-SEC_GLOBAL_NAME_FUNC(NAMEFUNC_TEST)
+SEC_NAME_FUNC(NAMEFUNC_TEST)
 U64 _test1(void *data, void *data_end)
 {
     int i;
@@ -27,7 +27,7 @@ U64 _test1(void *data, void *data_end)
     return sum;
 }
 
-SEC_GLOBAL_ID_FUNC(TEST_ID)
+SEC_ID_FUNC(TEST_ID)
 U64 _test2(void *data, void *data_end)
 {
     int i;
@@ -42,7 +42,7 @@ U64 _test2(void *data, void *data_end)
     return sum;
 }
 
-SEC_GLOBAL_NAME_FUNC("find_host")
+SEC_NAME_FUNC("find_host")
 int _find_host(void *data, void *data_end, OUT char *host, int host_size)
 {
     void * host_begin = strnstr(data, "\r\nHost:", data_end - data);
